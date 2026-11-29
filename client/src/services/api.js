@@ -6,7 +6,7 @@ const api = axios.create({
     "Content-Type": "application/json",
     "Cache-Control": "no-cache",
   },
-  timeout: 20000,
+  timeout: 60000, // 60 seconds for AI reasoning/generation
 });
 
 api.interceptors.request.use(

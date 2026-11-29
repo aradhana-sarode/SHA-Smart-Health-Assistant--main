@@ -1,6 +1,7 @@
 import { Link, useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
 import StatCard from "../components/StatCard";
+import MedicalDisclaimer from "../components/MedicalDisclaimer";
 import api from "../services/api";
 import { getHealthTip } from "../services/aiService";
 
@@ -80,12 +81,14 @@ export default function Dashboard() {
       <div className="flex flex-col gap-6">
         <div>
           <h1 className="text-3xl font-semibold text-slate-900">
-            Welcome Back, {formattedName} 👋
+            Welcome to SakhiCare, {formattedName} 🌸
           </h1>
           <p className="text-slate-600 mt-2">
-            Track your wellness and get AI-powered health insights.
+            Multilingual health & livelihood explainers with zero-knowledge encrypted health vault.
           </p>
         </div>
+
+        <MedicalDisclaimer compact />
 
         <div className="flex-1 grid grid-cols-1 lg:grid-cols-5 gap-6">
           <div className="lg:col-span-3 flex flex-col gap-6 pr-2">
@@ -174,26 +177,33 @@ export default function Dashboard() {
                 Quick Actions
               </h2>
 
-              <div className="mt-6 space-y-4">
+              <div className="mt-6 space-y-3">
                 <Link
-                  to="/symptom-checker"
-                  className="flex items-center gap-4 p-4 rounded-2xl bg-slate-50 hover:bg-teal-50 transition"
+                  to="/explainer"
+                  className="flex items-center gap-3 p-3.5 rounded-2xl bg-teal-50 hover:bg-teal-100/80 transition text-teal-900 font-medium text-sm border border-teal-200/60"
+                >
+                  🗣️ Multilingual Explainer (Voice)
+                </Link>
+
+                <Link
+                  to="/vault"
+                  className="flex items-center gap-3 p-3.5 rounded-2xl bg-emerald-50 hover:bg-emerald-100/80 transition text-emerald-900 font-medium text-sm border border-emerald-200/60"
+                >
+                  🔐 Encrypted Health Vault
+                </Link>
+
+                <Link
+                  to="/check"
+                  className="flex items-center gap-3 p-3.5 rounded-2xl bg-slate-50 hover:bg-teal-50 transition text-slate-800 text-sm"
                 >
                   🩺 Symptom Checker
                 </Link>
 
                 <Link
                   to="/tracker"
-                  className="flex items-center gap-4 p-4 rounded-2xl bg-slate-50 hover:bg-teal-50 transition"
+                  className="flex items-center gap-3 p-3.5 rounded-2xl bg-slate-50 hover:bg-teal-50 transition text-slate-800 text-sm"
                 >
-                  📊 Health Tracker
-                </Link>
-
-                <Link
-                  to="/ai-chat"
-                  className="flex items-center gap-4 p-4 rounded-2xl bg-slate-50 hover:bg-teal-50 transition"
-                >
-                  💬 AI Chat
+                  📊 Daily Health Tracker
                 </Link>
               </div>
             </div>

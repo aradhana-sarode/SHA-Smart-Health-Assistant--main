@@ -4,6 +4,8 @@ import SymptomChecker from "../pages/SymptomChecker";
 import Tracker from "../pages/Tracker";
 import AiChat from "../pages/AiChat";
 import Emergency from "../pages/EmergencyAlert";
+import Vault from "../pages/Vault";
+import MultilingualExplainer from "../pages/MultilingualExplainer";
 import ProtectedRoute from "../components/ProtectedRoute";
 import Login from "../pages/Login";
 import Register from "../pages/Register";
@@ -16,18 +18,33 @@ export default function AppRoutes() {
       <Route path="/register" element={<Register />} />
 
       <Route
-        element={
-          <ProtectedRoute>
-            <ProtectedLayout />
-          </ProtectedRoute>
-        }
-      ></Route>
-      <Route
         path="/"
         element={
           <ProtectedRoute>
             <ProtectedLayout>
               <Dashboard />
+            </ProtectedLayout>
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/explainer"
+        element={
+          <ProtectedRoute>
+            <ProtectedLayout>
+              <MultilingualExplainer />
+            </ProtectedLayout>
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/vault"
+        element={
+          <ProtectedRoute>
+            <ProtectedLayout>
+              <Vault />
             </ProtectedLayout>
           </ProtectedRoute>
         }

@@ -1,5 +1,6 @@
-import { setServers } from "node:dns/promises";
-setServers(["8.8.4.4", "8.8.8.8"]);
+import dns from "node:dns";
+dns.setDefaultResultOrder("ipv4first");
+dns.setServers(["8.8.8.8", "8.8.4.4", "1.1.1.1"]);
 
 import express from "express";
 import dotenv from "dotenv";
@@ -12,6 +13,7 @@ import chatRoutes from "./src/routes/chat.routes.js";
 import emergencyRoutes from "./src/routes/emergency.routes.js";
 import tipRoutes from "./src/routes/tip.routes.js";
 import authRoutes from "./src/routes/auth.routes.js";
+import vaultRoutes from "./src/routes/vault.routes.js";
 
 dotenv.config();
 
@@ -23,6 +25,9 @@ const app = express();
 
 // Replace this with your actual frontend URL after deploy
 const allowedOrigins = [
+  "http://localhost:5173",
+  "http://localhost:5174",
+  "http://localhost:3000",
   "http://localhost:5000",
   "https://sha-smart-health-assistant-1.onrender.com"
 ];
@@ -30,8 +35,12 @@ const allowedOrigins = [
 app.use(
   cors({
     origin: function (origin, callback) {
-      if (!origin) return callback(null, true); // allow Postman
-      if (allowedOrigins.includes(origin)) {
+      if (!origin) return callback(null, true); // allow Postman or mobile tools
+      if (
+        allowedOrigins.includes(origin) ||
+        origin.startsWith("http://localhost:") ||
+        origin.startsWith("http://127.0.0.1:")
+      ) {
         return callback(null, true);
       } else {
         return callback(new Error("Not allowed by CORS"));
@@ -41,7 +50,9 @@ app.use(
   })
 );
 
-app.use(express.json());
+// Support up to 25MB for medical PDF reports and high-res images
+app.use(express.json({ limit: "25mb" }));
+app.use(express.urlencoded({ extended: true, limit: "25mb" }));
 
 /* ==============================
    TEST ROUTES
@@ -65,6 +76,7 @@ app.use("/api/ai", aiRoutes);
 app.use("/api/chat", chatRoutes);
 app.use("/api/emergency", emergencyRoutes);
 app.use("/api/tip", tipRoutes);
+app.use("/api/vault", vaultRoutes);
 
 /* ==============================
    START SERVER
